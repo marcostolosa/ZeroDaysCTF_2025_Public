@@ -1,0 +1,7 @@
+services:
+  safe_evaluation:
+    build:
+      context: .
+    ports:
+      - "2102:2337"
+    restart: unless-stopped

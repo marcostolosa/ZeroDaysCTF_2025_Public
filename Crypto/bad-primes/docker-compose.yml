@@ -1,0 +1,7 @@
+services:
+  bad-primes:
+    build:
+      context: .
+    ports:
+      - "2506:2337"
+    restart: unless-stopped

@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  web:
+    build: src
+    ports:
+      - "5000:5000"
+
+  bot:
+    build: bot
+    restart: always
+    environment:
+      - FLAG=ZeroDays{i_once_heard_xss_in_a_header_was_self_xss_so_i_made_this_challenge}

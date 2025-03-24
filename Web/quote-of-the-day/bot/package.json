@@ -1,0 +1,13 @@
+{
+    "name": "puppeteer-api",
+    "version": "1.0.0",
+    "description": "A simple Express.js API to visit URLs using Puppeteer",
+    "main": "app.js",
+    "scripts": {
+      "start": "node app.js"
+    },
+    "dependencies": {
+      "express": "^4.19.1",
+      "puppeteer": "^22.14.0"
+    }
+  }

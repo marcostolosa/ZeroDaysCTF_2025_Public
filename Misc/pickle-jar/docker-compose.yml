@@ -1,0 +1,7 @@
+services:
+  pickle_jar:
+    build:
+      context: .
+    ports:
+      - "2100:2337"
+    restart: unless-stopped

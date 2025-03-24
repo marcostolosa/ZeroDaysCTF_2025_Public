@@ -1,0 +1,7 @@
+services:
+  snakes-and-adders:
+    build:
+      context: .
+    ports:
+      - "2101:2337"
+    restart: unless-stopped

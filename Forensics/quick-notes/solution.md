@@ -1,0 +1,2 @@
+# solution
+We can extract the .vsix file using NanaZip and we obtain the `extension.js` file. From here, we just see the webhook and there is a little known trick that with the ID on webhook.site you can actually retrieve all requests sent to it!

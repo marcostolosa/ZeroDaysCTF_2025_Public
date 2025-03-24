@@ -1,0 +1,68 @@
+{% include 'header.html' %}
+  <div class="container">
+    <section id="create-order">
+      <h2>Create an Order</h2>
+      <form id="order-form">
+        <label for="item">Select an Item:</label>
+        <select id="item" name="item">
+          <option value="whiskey">Bottle of Whiskey (€20)</option>
+          <option value="candles">Holy Candles (€5)</option>
+          <option value="tea">Box of Tea Bags (€10)</option>
+        </select>
+
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" name="quantity" min="1" value="1">
+
+        <button type="submit" id="ordersubmit">Place Order</button>
+      </form>
+
+      <div id="order-message" style="margin-top: 1rem; color: green; display: none;">
+        Order placed successfully!
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Handle order form submission
+    document.getElementById('order-form').addEventListener('submit', async function(event) {
+      event.preventDefault();
+      document.getElementById("ordersubmit").disabled = true;
+      document.getElementById("ordersubmit").style.background = "gray"
+
+      const item = document.getElementById('item').value;
+      const quantity = document.getElementById('quantity').value;
+
+      try {
+        const response = await fetch('/order', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ item, quantity }),
+        });
+
+        if (response.ok) {
+            var responseText = await response.text();
+          document.getElementById('order-message').style.display = 'block';
+          if (responseText.includes("fail")) {
+            document.getElementById('order-message').style.color = 'red';
+          } else {
+            document.getElementById('order-message').style.color = 'green';
+          }
+          document.getElementById('order-message').textContent = responseText //`Order placed successfully: ${quantity} x ${item}`;
+        } else {
+          throw new Error('Failed to place order');
+        }
+      } catch (error) {
+        document.getElementById('order-message').style.display = 'block';
+        document.getElementById('order-message').style.color = 'red';
+        document.getElementById('order-message').textContent = 'Error: ' + error.message;
+      }
+
+      // Reset form
+      this.reset();
+      document.getElementById("ordersubmit").disabled = false;
+      document.getElementById("ordersubmit").style.background = "#28a745"
+    });
+  </script>
+{% include 'footer.html' %}

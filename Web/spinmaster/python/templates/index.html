@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spinmaster - Father Billy O'Dwyer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #111, #333);
+            color: white;
+            text-align: center;
+        }
+        .deck {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #222;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.1);
+        }
+        .btn-deck {
+            font-size: 24px;
+            padding: 20px;
+            width: 100%;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="mt-5">Spinmaster</h1>
+        {% if sound %}
+        <div class="sound">
+            <audio src="{{ url_for('static', filename=sound) }}" autoplay></audio>
+        </div>
+        {% endif %}
+        <p>Father Billy O'Dwyer forgot his CDs, but the party must go on!</p>
+        <div class="deck">
+            <a href="?method=KICK" class="btn btn-danger btn-deck">Kick</a>
+            <a href="?method=FECK" class="btn btn-warning btn-deck">Feck</a>
+            <a href="?method=SONG" class="btn btn-success btn-deck">Song</a>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

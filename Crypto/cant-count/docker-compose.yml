@@ -1,0 +1,7 @@
+services:
+  pizzagate:
+    build:
+      context: .
+    ports:
+      - "2300:2337"
+    restart: unless-stopped

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote of the Day</title>
+    <style>
+        body {
+            background: url('/static/img/background.png');
+            background-size: 500px;
+            background-repeat: no-repeat;
+            background-position-y: bottom;
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+		function uuid() {
+    		return ('10000000-1000-4000-8000-100000000000').replace(/[018]/g, c => (
+        		c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)
+    		);
+		}
+        let session = localStorage.getItem('session');
+        if (!session) {
+            session = uuid();
+            localStorage.setItem('session', session);
+        }
+
+        async function fetchQuote() {
+            try {
+                const response = await fetch('/api/quote', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': session
+                    }
+                });
+
+                const data = await response.json();
+                document.getElementById('quote').innerHTML = data.quote || "No quote available.";
+            } catch (error) {
+                document.getElementById('quote').textContent = `Error: ${error.message}`;
+            }
+        }
+        fetchQuote();
+
+        function resetQuote() {
+            localStorage.removeItem('session');
+            location.reload();
+        }
+
+        function setCustomQuote() {
+            const userQuote = prompt("Enter your own quote:");
+            if (userQuote) {
+                window.location.href = `/test?quote=${userQuote}`;
+            }
+        }
+
+        function reportURL() {
+            const url = prompt("Enter the URL to report:");
+            fetch('/api/report', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ url })
+            });
+        }
+    </script>
+</head>
+<body class="flex items-center justify-center h-screen">
+    <div class="max-w-lg p-6 bg-white rounded-lg shadow-md text-center">
+        <div class="text-4xl text-gray-400">&ldquo;</div>
+        <blockquote id="quote" class="text-xl font-semibold text-gray-700">Loading...</blockquote>
+        <div class="text-4xl text-gray-400">&rdquo;</div>
+        <button onclick="resetQuote()" class="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Get New Quote</button>
+        <button onclick="setCustomQuote()" class="mt-4 ml-2 px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600">Try Your Own Quote</button>
+        <button onclick="reportURL()" class="mt-4 ml-2 px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">Report URL</button>
+    </div>
+</body>
+</html>

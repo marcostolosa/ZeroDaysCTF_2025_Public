@@ -1,0 +1,11 @@
+version: '3'
+
+services:
+  postoffice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: postoffice:latest
+    privileged: true
+    ports:
+      - "4005:5000"

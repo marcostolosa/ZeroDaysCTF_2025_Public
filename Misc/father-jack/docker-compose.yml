@@ -1,0 +1,9 @@
+version: '3'
+
+services:
+  discord-bot:
+    build: .
+    container_name: discord-bot
+    environment:
+      - DISCORD_TOKEN=ZeroDays{pl3as3_d0nt_try_t0_st34l_my_d1sc0rd_t0k3n_no_seriously_please_dont_actually_try_lol_im_pretty_sure_its_probably_possible_and_that_would_be_very_embarassing}
+    restart: unless-stopped

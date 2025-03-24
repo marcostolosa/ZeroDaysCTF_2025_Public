@@ -1,0 +1,15 @@
+version: '3.4'
+
+services:
+  friendzone:
+    ports:
+      - "8000:80"
+    build:
+      context: friendzone
+  bot:
+    build:
+      context: bot
+    environment:
+      - FLAG=ZeroDays{php_file_name_leaks_can_lead_to_account_takeover}
+    depends_on:
+      - friendzone

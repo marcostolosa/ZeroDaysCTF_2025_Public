@@ -1,0 +1,10 @@
+version: '3.4'
+
+services:
+  captcha:
+    image: captcha
+    ports:
+      - "5003:80"
+    build:
+      context: .
+      dockerfile: ./Dockerfile

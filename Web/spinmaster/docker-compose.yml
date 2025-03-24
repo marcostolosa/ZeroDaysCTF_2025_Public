@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  scala:
+    build: scala
+    ports:
+      - "8081:8080"
+    restart: always
+  python:
+    build: python
+    environment:
+      - FLAG=ZeroDays{akka_http_0day_they_said_had_no_security_implication_:(}
+    restart: always

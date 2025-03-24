@@ -1,0 +1,11 @@
+version: '3'
+
+services:
+  comptime:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: comptime:latest
+    privileged: true
+    ports:
+      - "2002:5000"
